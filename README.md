@@ -31,8 +31,6 @@ TuDu is my first project. It began as a set of welcome, login and register scree
 
 TuDu doesn't use the internet. If Android backup is on for your device, Android may save a copy of your tasks to your Google Account.
 
-*Bahasa Indonesia:* TuDu tidak memakai internet. Jika backup Android di perangkatmu aktif, Android dapat menyimpan salinan tugasmu ke akun Google-mu.
-
 ## Install
 
 1. Download the APK from the [Releases page](https://github.com/mardiansyahgunting1314/TuDu/releases).
