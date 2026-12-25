@@ -11,7 +11,9 @@ import android.os.Looper
 import android.view.View
 import android.widget.CheckBox
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.fragment.app.DialogFragment
 import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
@@ -21,6 +23,8 @@ import com.arboy.tudu.data.Intro
 import com.arboy.tudu.data.Priority
 import com.arboy.tudu.data.Task
 import com.arboy.tudu.ui.TaskEditorSheet
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 import com.google.android.material.textfield.TextInputLayout
@@ -264,6 +268,105 @@ class AppFlowTest {
             assertEquals("Dua bungkus", task.notes)
             assertEquals(Days.today() + Days.DAY, task.dueDay)
             assertEquals(Priority.HIGH, task.priority)
+        }
+    }
+
+    private val HomeActivity.editor
+        get() = supportFragmentManager.findFragmentByTag(TaskEditorSheet.TAG) as TaskEditorSheet?
+
+    private val HomeActivity.discardDialog
+        get() = (editor?.childFragmentManager?.findFragmentByTag(TaskEditorSheet.TAG_DISCARD)
+            as DialogFragment?)?.dialog as AlertDialog?
+
+    private fun HomeActivity.openEditor(): TaskEditorSheet {
+        findViewById<View>(R.id.add_button).performClick()
+        settle()
+        return editor!!
+    }
+
+    private fun settle() = shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
+
+    private val waysToClose = mapOf<String, (BottomSheetDialog) -> Unit>(
+        "back" to { it.onBackPressed() },
+        "tap outside" to {
+            it.findViewById<View>(com.google.android.material.R.id.touch_outside)!!.performClick()
+        },
+        "swipe" to { it.behavior.state = BottomSheetBehavior.STATE_HIDDEN }
+    )
+
+    @Test
+    fun `closing an untouched form does not ask`() {
+        val id = runBlocking { dao.save(Task(title = "Servis motor", notes = "Oli", priority = Priority.LOW)); dao.observe().first().single().id }
+        ActivityScenario.launch(HomeActivity::class.java).onActivity { home ->
+            waysToClose.forEach { (way, close) ->
+                close(home.openEditor().dialog as BottomSheetDialog)
+                settle()
+                assertEquals(way, null, home.editor)
+
+                TaskEditorSheet.newInstance(id).show(home.supportFragmentManager, TaskEditorSheet.TAG)
+                waitFor("editor loaded") {
+                    home.editor?.view?.findViewById<TextView>(R.id.title_input)?.text?.toString() == "Servis motor"
+                }
+                close(home.editor!!.dialog as BottomSheetDialog)
+                settle()
+                assertEquals("$way, existing task", null, home.editor)
+            }
+        }
+    }
+
+    @Test
+    fun `closing a changed form asks first`() {
+        ActivityScenario.launch(HomeActivity::class.java).onActivity { home ->
+            waysToClose.forEach { (way, close) ->
+                val editor = home.openEditor()
+                val sheet = editor.dialog as BottomSheetDialog
+                editor.requireView().findViewById<TextView>(R.id.title_input).text = "Beli kopi"
+                close(sheet)
+                settle()
+                assertTrue(way, home.discardDialog!!.isShowing)
+                if (way == "back") shoot(home.discardDialog!!.window!!.decorView, "discard")
+
+                home.discardDialog!!.getButton(AlertDialog.BUTTON_NEGATIVE).performClick()
+                settle()
+                assertEquals(way, null, home.discardDialog)
+                assertEquals(way, BottomSheetBehavior.STATE_EXPANDED, sheet.behavior.state)
+                assertEquals("Beli kopi", home.editor!!.requireView().findViewById<TextView>(R.id.title_input).text.toString())
+
+                close(sheet)
+                settle()
+                home.discardDialog!!.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+                settle()
+                assertEquals(way, null, home.editor)
+            }
+            assertTrue(tasks().isEmpty())
+        }
+    }
+
+    @Test
+    fun `the discard question survives rotation`() {
+        val scenario = ActivityScenario.launch(HomeActivity::class.java)
+        scenario.onActivity { home ->
+            val editor = home.openEditor()
+            editor.requireView().findViewById<View>(R.id.today_chip).performClick() // not only text counts
+            editor.requireView().findViewById<TextView>(R.id.notes_input).text = "Dua bungkus"
+            editor.dialog!!.cancel()
+            settle()
+        }
+        RuntimeEnvironment.setQualifiers("+w891dp-h411dp-land")
+        scenario.recreate()
+        scenario.onActivity { home ->
+            settle()
+            assertTrue(home.discardDialog!!.isShowing)
+            home.discardDialog!!.getButton(AlertDialog.BUTTON_NEGATIVE).performClick()
+            settle()
+            val form = home.editor!!.requireView()
+            assertEquals("Dua bungkus", form.findViewById<TextView>(R.id.notes_input).text.toString())
+            assertTrue(form.findViewById<Chip>(R.id.today_chip).isChecked)
+            home.editor!!.dialog!!.cancel()
+            settle()
+            home.discardDialog!!.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+            settle()
+            assertEquals(null, home.editor)
         }
     }
 

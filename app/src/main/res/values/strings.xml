@@ -35,6 +35,10 @@
     <string name="save">Save</string>
     <string name="delete">Delete</string>
     <string name="cancel">Cancel</string>
+    <string name="discard_title">Discard changes?</string>
+    <string name="discard_message">What you entered hasn\'t been saved.</string>
+    <string name="discard">Discard</string>
+    <string name="keep_editing">Keep editing</string>
     <string name="undo">Undo</string>
     <string name="error_title">Give the task a name</string>
     <string name="task_deleted">Task deleted</string>

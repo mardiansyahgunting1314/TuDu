@@ -33,7 +33,14 @@ class TaskEditorSheet : BottomSheetDialogFragment() {
     private var dueDay: Long? = null
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog =
-        (super.onCreateDialog(savedInstanceState) as BottomSheetDialog).apply {
+        object : BottomSheetDialog(requireContext(), theme) {
+            /** Swiping down, tapping outside and Back all end up here. */
+            override fun cancel() {
+                if (!hasChanges()) return super.cancel()
+                behavior.state = BottomSheetBehavior.STATE_EXPANDED // a swipe has already hidden it
+                confirmDiscard()
+            }
+        }.apply {
             behavior.state = BottomSheetBehavior.STATE_EXPANDED
             behavior.skipCollapsed = true
         }
@@ -142,26 +149,40 @@ class TaskEditorSheet : BottomSheetDialogFragment() {
         }
     }
 
-    private fun save() {
-        val title = binding.titleField.text.trim()
-        if (title.isEmpty()) {
-            binding.titleField.error = getString(R.string.error_title)
-            binding.titleInput.requestFocus()
-            return
-        }
-        val notes = binding.notesField.text.trim()
-        val priority = when (binding.priorityGroup.checkedButtonId) {
+    private fun draft(base: Task) = base.copy(
+        title = binding.titleField.text.trim(),
+        notes = binding.notesField.text.trim(),
+        dueDay = dueDay,
+        priority = when (binding.priorityGroup.checkedButtonId) {
             R.id.priority_low -> Priority.LOW
             R.id.priority_high -> Priority.HIGH
             else -> Priority.MEDIUM
         }
-        val task = original
-        if (task == null) {
-            viewModel.create(title, notes, dueDay, priority)
+    )
+
+    private fun hasChanges(): Boolean {
+        if (_binding == null) return false
+        val before = original ?: if (taskId == 0L) Task(title = "") else return false
+        return draft(before) != before
+    }
+
+    private fun confirmDiscard() {
+        if (childFragmentManager.isStateSaved ||
+            childFragmentManager.findFragmentByTag(TAG_DISCARD) != null) return
+        DiscardDialog().show(childFragmentManager, TAG_DISCARD)
+    }
+
+    private fun save() {
+        val task = draft(original ?: Task(title = ""))
+        if (task.title.isEmpty()) {
+            binding.titleField.error = getString(R.string.error_title)
+            binding.titleInput.requestFocus()
+            return
+        }
+        if (original == null) {
+            viewModel.create(task.title, task.notes, task.dueDay, task.priority)
         } else {
-            viewModel.save(
-                task.copy(title = title, notes = notes, dueDay = dueDay, priority = priority)
-            )
+            viewModel.save(task)
         }
         dismiss()
     }
@@ -179,6 +200,7 @@ class TaskEditorSheet : BottomSheetDialogFragment() {
     companion object {
         const val TAG = "task_editor"
         private const val TAG_PICKER = "date_picker"
+        const val TAG_DISCARD = "discard"
         private const val ARG_ID = "id"
         private const val STATE_DUE = "due"
         private const val NONE = Long.MIN_VALUE

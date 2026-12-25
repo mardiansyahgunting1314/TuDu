@@ -34,6 +34,10 @@
     <string name="save">Simpan</string>
     <string name="delete">Hapus</string>
     <string name="cancel">Batal</string>
+    <string name="discard_title">Buang perubahan?</string>
+    <string name="discard_message">Isian Anda belum disimpan.</string>
+    <string name="discard">Buang</string>
+    <string name="keep_editing">Lanjut mengedit</string>
     <string name="undo">Urungkan</string>
     <string name="error_title">Beri nama tugasnya</string>
     <string name="task_deleted">Tugas dihapus</string>
