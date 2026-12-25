@@ -13,6 +13,10 @@ TuDu is a to-do app for Android phones and tablets. It works completely offline:
 
 <img src="docs/tablet.png" width="820" alt="Task list on a tablet in landscape">
 
+## About the project
+
+TuDu is my first project. It began as a set of welcome, login and register screens, and version 2.0 turns it into a working to-do app.
+
 ## Features
 
 - Add, edit, complete and delete tasks, with undo after deleting
@@ -41,11 +45,34 @@ Requires Android 6.0 or newer.
 Requires JDK 17 and the Android SDK (API 34).
 
 ```bash
+git clone https://github.com/mardiansyahgunting1314/TuDu.git
+cd TuDu
 sh gradlew :app:assembleDebug
 sh gradlew :app:testDebugUnitTest
 ```
 
 The screen tests write pictures of the app to `app/build/screenshots`.
+
+## Tech stack
+
+- Kotlin 1.9.22 and XML layouts with view binding
+- Material Components 1.11.0 (Material 3) and AppCompat 1.6.1
+- Room 2.6.1 for storing tasks on the device
+- Android Gradle Plugin 8.2.2 and Gradle 8.5
+- Robolectric 4.11.1 for the screen tests
+
+## Project structure
+
+```
+app/src/main/
+├── java/com/arboy/tudu/
+│   ├── MainActivity.kt     # Introduction
+│   ├── HomeActivity.kt     # Task list
+│   ├── AboutActivity.kt
+│   ├── data/               # Tasks, database and dates
+│   └── ui/                 # Task form, list and shared UI code
+└── res/                    # Layouts, texts, icons, fonts and colors
+```
 
 ## License
 
