@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shared by every screen; colours switch to values-night automatically. -->
+    <style name="Base.Theme.TuDu" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
+        <item name="colorPrimaryContainer">@color/primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_primary_container</item>
+        <item name="colorSecondary">@color/primary</item>
+        <item name="colorOnSecondary">@color/on_primary</item>
+        <item name="colorSecondaryContainer">@color/secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/on_secondary_container</item>
+        <item name="android:colorBackground">@color/background</item>
+        <item name="colorOnBackground">@color/on_surface</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/on_surface</item>
+        <item name="colorSurfaceVariant">@color/surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/surface</item>
+        <item name="colorSurfaceContainerLow">@color/surface</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_variant</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline_variant</item>
+        <item name="colorError">@color/error</item>
+        <item name="colorOnError">@color/on_error</item>
+        <item name="colorErrorContainer">@color/error_container</item>
+        <item name="colorOnErrorContainer">@color/on_error_container</item>
+        <item name="colorSurfaceInverse">@color/inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/inverse_on_surface</item>
+        <item name="colorPrimaryInverse">@color/inverse_primary</item>
+        <item name="android:statusBarColor">@color/background</item>
+        <item name="android:windowLightStatusBar">@bool/light_system_bars</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.TuDu.HeadlineMedium</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.TuDu.HeadlineSmall</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.TuDu.TitleLarge</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.TuDu.TitleMedium</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.TuDu.TitleSmall</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.TuDu.BodyLarge</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.TuDu.BodyMedium</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.TuDu.BodySmall</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.TuDu.LabelLarge</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.TuDu.LabelMedium</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.TuDu.LabelSmall</item>
+        <!-- Keeps chips and sheets in the palette instead of tinting them by elevation. -->
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.TuDu.BottomSheet</item>
+    </style>
+
+    <style name="Theme.TuDu" parent="Base.Theme.TuDu" />
+
+    <style name="Theme.TuDu.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/brand</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
+        <item name="postSplashScreenTheme">@style/Theme.TuDu</item>
+    </style>
+
+    <style name="ThemeOverlay.TuDu.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="android:windowSoftInputMode">adjustResize</item>
+    </style>
+
+    <style name="Widget.TuDu.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.TuDu.Rounded</item>
+    </style>
+
+    <style name="Widget.TuDu.TextField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="shapeAppearance">@style/ShapeAppearance.TuDu.Rounded</item>
+        <item name="boxBackgroundColor">?attr/colorSurface</item>
+        <item name="errorIconDrawable">@null</item>
+    </style>
+
+    <style name="Widget.TuDu.Chip" parent="Widget.Material3.Chip.Filter">
+        <item name="chipBackgroundColor">@color/chip_background</item>
+    </style>
+
+    <style name="ShapeAppearance.TuDu.Rounded" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+
+    <style name="TextAppearance.TuDu.HeadlineMedium" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:fontFamily">@font/poppinssemibold</item>
+        <item name="fontFamily">@font/poppinssemibold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.TuDu.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/poppinssemibold</item>
+        <item name="fontFamily">@font/poppinssemibold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.TuDu.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:fontFamily">@font/poppinssemibold</item>
+        <item name="fontFamily">@font/poppinssemibold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.TuDu.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/poppinssemibold</item>
+        <item name="fontFamily">@font/poppinssemibold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.TuDu.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
+        <item name="android:fontFamily">@font/poppinssemibold</item>
+        <item name="fontFamily">@font/poppinssemibold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.TuDu.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/poppinsregular</item>
+        <item name="fontFamily">@font/poppinsregular</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.TuDu.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/poppinsregular</item>
+        <item name="fontFamily">@font/poppinsregular</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.TuDu.BodySmall" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:fontFamily">@font/poppinsregular</item>
+        <item name="fontFamily">@font/poppinsregular</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.TuDu.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/poppinsmedium</item>
+        <item name="fontFamily">@font/poppinsmedium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.TuDu.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/poppinsmedium</item>
+        <item name="fontFamily">@font/poppinsmedium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.TuDu.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:fontFamily">@font/poppinsmedium</item>
+        <item name="fontFamily">@font/poppinsmedium</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+</resources>

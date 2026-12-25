@@ -1,76 +1,81 @@
+<img src="app/src/main/ic_launcher-playstore.png" width="96" alt="TuDu icon">
+
 # TuDu
 
-TuDu is an Android app planned for managing daily tasks. This repository contains the interface up to the login page: welcome, login and register screens with navigation between them. Authentication and task features are not implemented.
+TuDu is a to-do app for Android phones and tablets. It works completely offline: no account, no login and no internet permission.
+
+<p>
+  <img src="docs/intro.png" width="200" alt="Introduction screen">
+  <img src="docs/home.png" width="200" alt="Task list">
+  <img src="docs/new-task.png" width="200" alt="New task form">
+  <img src="docs/home-dark.png" width="200" alt="Task list in dark mode">
+</p>
+
+<img src="docs/tablet.png" width="820" alt="Task list on a tablet in landscape">
 
 ## About the project
 
-This application is my first project. In it I tried to implement a relative layout. I only built TuDu up to the login page. In the future I will continue developing the application in a different project.
+TuDu is my first project. It began as a set of welcome, login and register screens, and version 2.0 turns it into a working to-do app.
 
 ## Features
 
-- Welcome screen with Login and Register buttons
-- Login screen with email and password fields
-- Register screen with full name, email, password and password confirmation fields
-- Navigation between the three screens, including back icons
-- Poppins font
+- Add, edit, complete and delete tasks, with undo after deleting
+- Due dates, priorities and notes
+- Tasks grouped into Overdue, Today, Upcoming, No due date and Done
+- Search, filters and overall progress
+- Layouts for phones and tablets, in portrait and landscape
+- Indonesian and English, switchable in the introduction and on the About page
+- Light and dark mode
 
-## Download
+## Privacy
 
-APK file: https://drive.google.com/file/d/1T3AjIU9glPxT4dbEoxYvKyds9I6vsQJh/view?usp=share_link
+TuDu doesn't use the internet. If Android backup is on for your device, Android may save a copy of your tasks to your Google Account.
 
-## Prototype
+*Bahasa Indonesia:* TuDu tidak memakai internet. Jika backup Android di perangkatmu aktif, Android dapat menyimpan salinan tugasmu ke akun Google-mu.
 
-Figma file: https://www.figma.com/file/baHfDAeLyvySRlXdYlirt1/Mobile-Design?node-id=0%3A1&t=4TsohUSTjC3k7xaL-1
+## Install
 
-![image](https://user-images.githubusercontent.com/74137303/210129006-73986657-f798-4e7f-8d28-f9dec1b599e5.png)
+1. Download the APK from the [Releases page](https://github.com/mardiansyahgunting1314/TuDu/releases).
+2. Open it on your device and allow installing from this source when Android asks.
 
-## Screenshots
+Requires Android 6.0 or newer.
 
-### Splash screen
+## Build
 
-![image](https://user-images.githubusercontent.com/74137303/210129331-32bfbce1-9eb9-44fa-ac88-f9029cbd1bc7.png)
-
-### Register screen
-
-![image](https://user-images.githubusercontent.com/74137303/210129342-57d54abb-759d-44d5-b3c5-f468dc58042f.png)
-
-### Login screen
-
-![image](https://user-images.githubusercontent.com/74137303/210129356-2b4320b9-0fa3-4bde-b8d4-fb693ab0f04a.png)
-
-## Tech stack
-
-- Kotlin 1.7.20, with `kotlin-android-extensions` synthetics (deprecated)
-- Android Gradle Plugin 7.3.1, Gradle 7.4
-- XML layouts using RelativeLayout
-- Material Components 1.7.0, AppCompat 1.5.1
-
-## Requirements
-
-- Android Studio with Android SDK 32
-- A JDK supported by Android Gradle Plugin 7.3 (JDK 11)
-- A device or emulator running Android 5.0 (API 21) or later
-
-## Getting started
+Requires JDK 17 and the Android SDK (API 34).
 
 ```bash
 git clone https://github.com/mardiansyahgunting1314/TuDu.git
+cd TuDu
+sh gradlew :app:assembleDebug
+sh gradlew :app:testDebugUnitTest
 ```
 
-Open the `TuDu` folder in Android Studio, let Gradle sync, then run the `app` configuration.
+The screen tests write pictures of the app to `app/build/screenshots`.
+
+## Tech stack
+
+- Kotlin 1.9.22 and XML layouts with view binding
+- Material Components 1.11.0 (Material 3) and AppCompat 1.6.1
+- Room 2.6.1 for storing tasks on the device
+- Android Gradle Plugin 8.2.2 and Gradle 8.5
+- Robolectric 4.11.1 for the screen tests
 
 ## Project structure
 
 ```
 app/src/main/
 ├── java/com/arboy/tudu/
-│   ├── MainActivity.kt        # Welcome screen
-│   ├── LoginActivity.kt
-│   └── RegisterActivity.kt
-└── res/                       # Layouts, images, fonts, colors
+│   ├── MainActivity.kt     # Introduction
+│   ├── HomeActivity.kt     # Task list
+│   ├── AboutActivity.kt
+│   ├── data/               # Tasks, database and dates
+│   └── ui/                 # Task form, list and shared UI code
+└── res/                    # Layouts, texts, icons, fonts and colors
 ```
 
-## Known issues
+## License
 
-- The Login and Register submit buttons on the form screens do nothing.
-- The second field on the login screen has the hint "Confirm Password" and does not mask input.
+Open source under the [MIT license](LICENSE).
+
+Made by [Mardiansyah Gunting](https://github.com/mardiansyahgunting1314).

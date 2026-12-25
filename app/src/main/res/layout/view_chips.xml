@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.chip.ChipGroup xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:checkedChip="@id/filter_all"
+    app:selectionRequired="true"
+    app:singleLine="@bool/filters_single_line"
+    app:singleSelection="true">
+
+    <com.google.android.material.chip.Chip
+        style="@style/Widget.TuDu.Chip"
+        android:id="@+id/filter_all"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/filter_all" />
+
+    <com.google.android.material.chip.Chip
+        style="@style/Widget.TuDu.Chip"
+        android:id="@+id/filter_today"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/today" />
+
+    <com.google.android.material.chip.Chip
+        style="@style/Widget.TuDu.Chip"
+        android:id="@+id/filter_upcoming"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/section_upcoming" />
+
+    <com.google.android.material.chip.Chip
+        style="@style/Widget.TuDu.Chip"
+        android:id="@+id/filter_done"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/section_done" />
+</com.google.android.material.chip.ChipGroup>

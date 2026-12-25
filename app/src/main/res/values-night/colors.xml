@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#7FDCE1</color>
+    <color name="on_primary">#00363A</color>
+    <color name="primary_container">#0C5157</color>
+    <color name="on_primary_container">#CDEFF0</color>
+    <color name="secondary_container">#1F4A48</color>
+    <color name="on_secondary_container">#D3EEEB</color>
+    <color name="background">#0E1719</color>
+    <color name="surface">#182427</color>
+    <color name="on_surface">#E3ECED</color>
+    <color name="surface_variant">#263437</color>
+    <color name="on_surface_variant">#B3C3C5</color>
+    <color name="outline">#829497</color>
+    <color name="outline_variant">#334246</color>
+    <color name="error">#FFB4AB</color>
+    <color name="on_error">#690005</color>
+    <color name="error_container">#7A1F22</color>
+    <color name="on_error_container">#FFDAD6</color>
+    <color name="card">#0C5157</color>
+    <color name="inverse_surface">#E3ECED</color>
+    <color name="inverse_on_surface">#1B2729</color>
+    <color name="inverse_primary">#127A82</color>
+    <color name="priority_high">#FF8A80</color>
+    <color name="priority_medium">#F2B84B</color>
+    <color name="priority_low">#84BDF2</color>
+    <color name="art_sheet">#223236</color>
+    <color name="art_line">#3D5055</color>
+</resources>

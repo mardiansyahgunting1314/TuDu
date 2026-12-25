@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- saveEnabled is off because the view type differs per orientation; restoring would crash. -->
+<!-- In the side column every filter stays visible instead of scrolling. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/screen_padding"
+    android:paddingVertical="4dp"
+    android:saveEnabled="false">
+
+    <include
+        android:id="@+id/filters"
+        layout="@layout/view_chips"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+</FrameLayout>
