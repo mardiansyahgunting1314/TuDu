@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">20dp</dimen>
+    <!-- list_padding + column_gap_half should equal screen_padding -->
+    <dimen name="list_padding">20dp</dimen>
+    <dimen name="column_gap_half">0dp</dimen>
+    <integer name="task_columns">1</integer>
+    <!-- -1 is match_parent; tablets use a fixed width so lines stay readable -->
+    <dimen name="content_width">-1px</dimen>
+    <bool name="filters_single_line">true</bool>
+    <dimen name="overview_width">320dp</dimen>
+</resources>

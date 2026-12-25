@@ -1,11 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="primaryColor">#50C2C9</color>
-    <color name="secondaryColor">#55BBAF</color>
-    <color name="black">#000000</color>
-    <color name="white">#FFFFFF</color>
-    <color name="background">#EEEEEE</color>
-
-
-
+    <color name="brand">#127A82</color>
+    <color name="primary">#127A82</color>
+    <color name="on_primary">#FFFFFF</color>
+    <color name="primary_container">#CDEFF0</color>
+    <color name="on_primary_container">#00363A</color>
+    <color name="secondary_container">#D3EEEB</color>
+    <color name="on_secondary_container">#0B3B38</color>
+    <color name="background">#F4F9F9</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="on_surface">#132023</color>
+    <color name="surface_variant">#E4EDED</color>
+    <color name="on_surface_variant">#4B5D60</color>
+    <color name="outline">#7A8C8F</color>
+    <color name="outline_variant">#D3DEDF</color>
+    <color name="error">#BA2D2D</color>
+    <color name="on_error">#FFFFFF</color>
+    <color name="error_container">#FFDAD6</color>
+    <color name="on_error_container">#5C0F12</color>
+    <color name="card">#127A82</color>
+    <color name="on_card">#FFFFFF</color>
+    <color name="card_track">#4DFFFFFF</color>
+    <color name="inverse_surface">#263538</color>
+    <color name="inverse_on_surface">#EAF2F3</color>
+    <color name="inverse_primary">#7FDCE1</color>
+    <color name="priority_high">#D64545</color>
+    <color name="priority_medium">#D98E04</color>
+    <color name="priority_low">#3C8DD9</color>
+    <color name="art_sheet">#FFFFFF</color>
+    <color name="art_line">#C9DADB</color>
 </resources>
