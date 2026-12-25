@@ -64,6 +64,7 @@
     <string name="point_open_source">Open source</string>
     <string name="point_open_source_detail">MIT licensed. Anyone can read the code.</string>
     <string name="about">About TuDu</string>
+    <string name="backup_note">TuDu doesn\'t use the internet. If Android backup is on for your device, Android may save a copy of your tasks to your Google Account.</string>
     <string name="version">Version %1$s</string>
     <string name="made_by">Made by Mardiansyah Gunting</string>
     <string name="no_browser">No browser found on this device</string>

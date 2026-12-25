@@ -35,7 +35,7 @@
     <string name="delete">Hapus</string>
     <string name="cancel">Batal</string>
     <string name="discard_title">Buang perubahan?</string>
-    <string name="discard_message">Isian Anda belum disimpan.</string>
+    <string name="discard_message">Isianmu belum disimpan.</string>
     <string name="discard">Buang</string>
     <string name="keep_editing">Lanjut mengedit</string>
     <string name="undo">Urungkan</string>
@@ -63,6 +63,7 @@
     <string name="point_open_source">Open source</string>
     <string name="point_open_source_detail">Lisensi MIT. Siapa pun bisa membaca kodenya.</string>
     <string name="about">Tentang TuDu</string>
+    <string name="backup_note">TuDu tidak memakai internet. Jika backup Android di perangkatmu aktif, Android dapat menyimpan salinan tugasmu ke akun Google-mu.</string>
     <string name="version">Versi %1$s</string>
     <string name="made_by">Dibuat oleh Mardiansyah Gunting</string>
     <string name="no_browser">Tidak ada browser di perangkat ini</string>

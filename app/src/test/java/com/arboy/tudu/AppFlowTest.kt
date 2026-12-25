@@ -115,6 +115,8 @@ class AppFlowTest {
     fun `about credits the author and links to GitHub without internet permission`() {
         ActivityScenario.launch(AboutActivity::class.java).onActivity {
             shoot(it.window.decorView, "about")
+            val note = it.findViewById<TextView>(R.id.backup_note)
+            assertTrue(note.isShown && "akun Google" in note.text)
             it.findViewById<View>(R.id.github_button).performClick()
             assertEquals(
                 "https://github.com/mardiansyahgunting1314",

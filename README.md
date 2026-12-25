@@ -23,6 +23,12 @@ TuDu is a to-do app for Android phones and tablets. It works completely offline:
 - Indonesian and English, switchable in the introduction and on the About page
 - Light and dark mode
 
+## Privacy
+
+TuDu doesn't use the internet. If Android backup is on for your device, Android may save a copy of your tasks to your Google Account.
+
+*Bahasa Indonesia:* TuDu tidak memakai internet. Jika backup Android di perangkatmu aktif, Android dapat menyimpan salinan tugasmu ke akun Google-mu.
+
 ## Install
 
 1. Download the APK from the [Releases page](https://github.com/mardiansyahgunting1314/TuDu/releases).
